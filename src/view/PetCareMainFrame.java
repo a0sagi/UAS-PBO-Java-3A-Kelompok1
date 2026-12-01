@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Locale;
 
 public class PetCareMainFrame extends JFrame {
+    // Palet warna dan konstanta tampilan utama.
     private static final Color CREAM = new Color(0xFAF9F2);
     private static final Color SAGE = new Color(0xB6CCB0);
     private static final Color DARK_SAGE = new Color(0x7C9A76);
@@ -37,6 +38,7 @@ public class PetCareMainFrame extends JFrame {
             "Penitipan Hewan", "Tagihan"
     };
 
+    // Komponen input dan tombol pada panel pendaftaran layanan.
     private final JTextField idBookingField = new JTextField(16);
     private final JTextField namaPemilikField = new JTextField(16);
     private final JTextField nomorTelponField = new JTextField(16);
@@ -72,6 +74,7 @@ public class PetCareMainFrame extends JFrame {
     private final JTextArea checkoutInvoice = new JTextArea(
             "Pilih pemesanan pada tabel di atas untuk melihat rincian tagihannya.");
 
+    // Konstruktor frame: mengatur header, panel form, dan area konten utama.
     public PetCareMainFrame() {
         super("Pet Care & Hotel Management");
         setCheckoutEnabled(false);
@@ -93,6 +96,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private JPanel createHeader() {
+        // Bagian atas frame berisi nama aplikasi dan tanggal saat ini.
         JPanel header = new JPanel(new BorderLayout(14, 0));
         header.setBackground(SAGE);
         JPanel brand = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 0));
@@ -121,6 +125,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private JPanel createContentPanel() {
+        // Toolbar pencarian dan tab halaman utama.
         JPanel content = new JPanel(new BorderLayout(8, 8));
         content.setBackground(CREAM);
         content.add(createToolbar(), BorderLayout.NORTH);
@@ -138,6 +143,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private JPanel createToolbar() {
+        // Aksi pencarian, penghapusan, pengaturan ulang, dan perubahan status.
         JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 2));
         toolbar.setBackground(CREAM);
         toolbar.add(new JLabel("Cari pemilik / hewan / ID pemesanan"));
@@ -155,6 +161,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private JPanel createFormPanel() {
+        // Panel form untuk memasukkan dan memperbarui data pemesanan.
         RoundedPanel panel = new RoundedPanel(new BorderLayout(8, 8), 16, CREAM, true);
         panel.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
         panel.setPreferredSize(new java.awt.Dimension(340, 420));
@@ -184,7 +191,7 @@ public class PetCareMainFrame extends JFrame {
         if (spinnerEditor instanceof JSpinner.DefaultEditor) {
             styleInput(((JSpinner.DefaultEditor) spinnerEditor).getTextField());
         }
-        styleButton(addBookingButton, DARK_SAGE, Color.WHITE, true);
+        styleButton(addBookingButton, DARK_SAGE, Color.WHITE, true); //Tombol tambah pemesanan
         styleButton(updateDataButton, DARK_SAGE, Color.WHITE, false);
         updateDataButton.putClientProperty("FlatLaf.style",
                 "arc: 12; disabledBackground: #B9CEB4; disabledTextColor: #5A625A");
@@ -224,12 +231,14 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private void styleInput(JComponent component) {
+        // Pengaturan visual seragam untuk seluruh komponen input.
         component.putClientProperty("FlatLaf.style",
                 "arc: 12; borderColor: #8EA888; focusedBorderColor: #7C9A76; background: #FFFFFF");
         component.setForeground(TEXT);
     }
 
     private void styleButton(JButton button, Color background, Color foreground, boolean bold) {
+        // Pengaturan visual seragam untuk seluruh tombol.
         button.putClientProperty("FlatLaf.style", "arc: 12");
         button.setBackground(background);
         button.setForeground(foreground);
@@ -240,6 +249,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private void updateDurationVisibility() {
+        // Durasi hanya ditampilkan untuk layanan yang membutuhkannya.
         boolean durationRequired = serviceBox.getSelectedIndex() != 0;
         durationLabel.setVisible(durationRequired);
         durationSpinner.setVisible(durationRequired);
@@ -248,6 +258,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private void updateStatusControlsVisibility() {
+        // Kontrol status hanya aktif pada tab perawatan dan penitipan.
         boolean visible = isStatusManagementPage();
         statusLabel.setVisible(visible);
         statusBox.setVisible(visible);
@@ -259,6 +270,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private JPanel createPage(int index) {
+        // Membuat satu halaman tab beserta tabel dan laporan ringkasnya.
         JPanel page = new JPanel(new BorderLayout(8, 8));
         page.setBackground(CREAM);
         if (index == 0) {
@@ -280,6 +292,7 @@ public class PetCareMainFrame extends JFrame {
         }
 
         JTable table = new JTable(tableModel);
+        // Konfigurasi tampilan tabel dan pewarnaan kolom status.
         table.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         TableRowSorter<BookingTableModel> sorter = new TableRowSorter<>(tableModel);
         table.setRowSorter(sorter);
@@ -335,6 +348,7 @@ public class PetCareMainFrame extends JFrame {
                 new RoundedLineBorder(BORDER, 12)));
         page.add(tableScroll, BorderLayout.CENTER);
         if (index == 5) {
+            // Panel rincian tagihan khusus untuk tab Tagihan.
             checkoutInvoice.setEditable(false);
             checkoutInvoice.setLineWrap(true);
             checkoutInvoice.setWrapStyleWord(true);
@@ -368,6 +382,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     public void showCheckoutDialog(PetBooking booking, String serviceLabel) {
+        // Dialog modal yang menampilkan rincian dan total tagihan.
         JDialog dialog = new JDialog(this, "Rincian Tagihan", Dialog.ModalityType.APPLICATION_MODAL);
         dialog.setUndecorated(true);
         dialog.setModal(true);
@@ -468,6 +483,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private JPanel createInvoiceRow(String key, String value) {
+        // Baris label dan nilai pada rincian dialog tagihan.
         JPanel row = new JPanel(new BorderLayout());
         row.setOpaque(false);
         JLabel label = new JLabel(key);
@@ -483,6 +499,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private void updateCheckoutInvoiceFromSelection(JTable table) {
+        // Memperbarui teks tagihan berdasarkan baris tabel yang dipilih.
         int selectedRow = table.getSelectedRow();
         if (selectedRow < 0) {
             checkoutInvoice.setText(
@@ -508,6 +525,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private JPanel createDashboardSummary() {
+        // Kartu ringkasan jumlah pemesanan pada halaman Ringkasan.
         JPanel summary = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 4));
         summary.setBackground(CREAM);
         summary.add(statCard("Semua Pemesanan", totalCount, SAGE));
@@ -518,6 +536,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private JPanel statCard(String title, JLabel value, Color background) {
+        // Membuat satu kartu statistik dashboard.
         RoundedPanel card = new RoundedPanel(new BorderLayout(8, 4), 16, background, true);
         card.setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
         card.setPreferredSize(new Dimension(138, 86));
@@ -532,6 +551,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private static class InvoiceDialogSurface extends JPanel {
+        // Permukaan dialog tagihan dengan sudut membulat.
         InvoiceDialogSurface() {
             super(new BorderLayout());
             setOpaque(false);
@@ -552,6 +572,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private static class InvoiceDialogHeader extends JPanel {
+        // Header dialog tagihan dengan latar sage.
         InvoiceDialogHeader() {
             super(new BorderLayout());
             setOpaque(false);
@@ -582,6 +603,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private static class InvoiceInfoIcon extends JComponent {
+        // Ikon informasi kecil pada bagian judul tagihan.
         InvoiceInfoIcon() {
             setPreferredSize(new Dimension(22, 22));
             setMinimumSize(getPreferredSize());
@@ -606,6 +628,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private static class RoundedPanel extends JPanel {
+        // Komponen panel dengan sudut membulat, garis, dan bayangan 
         private final int arc;
         private final boolean shadow;
 
@@ -640,6 +663,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private static class RoundedLineBorder extends AbstractBorder {
+        // Border garis membulat untuk pemisah tabel dan panel.
         private final Color color;
         private final int arc;
 
@@ -664,6 +688,7 @@ public class PetCareMainFrame extends JFrame {
         }
     }
 
+    //ikon logo
     private static class HousePawIcon implements Icon {
         @Override
         public int getIconWidth() {
@@ -717,6 +742,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private String pageDescription(int index) {
+        // Deskripsi singkat untuk setiap tab halaman.
         return switch (index) {
             case 1 -> "Daftar pemilik beserta nomor kontak dan pemesanan terkait.";
             case 2 -> "Daftar hewan dan pemilik yang terdaftar pada pemesanan.";
@@ -728,6 +754,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     private void configureColumns(JTable table, int pageIndex) {
+        // Menentukan kolom tabel yang ditampilkan sesuai halaman tab.
         int[] visibleColumns = switch (pageIndex) {
             case 1 -> new int[]{0, 1, 2};
             case 2 -> new int[]{0, 1, 2, 3, 4, 5};
@@ -752,6 +779,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     public void showBookings(List<PetBooking> bookings) {
+        // Memuat data tabel dan memperbarui angka pada kartu ringkasan.
         tableModel.setBookings(bookings);
         totalCount.setText(Integer.toString(bookings.size()));
         careCount.setText(Long.toString(bookings.stream()
@@ -763,6 +791,7 @@ public class PetCareMainFrame extends JFrame {
     }
 
     public void filterPages(String query) {
+        // Memfilter semua tab sekaligus dengan menerapkan filter khusus setiap tab.
         String search = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
         for (int pageIndex = 0; pageIndex < sorters.size(); pageIndex++) {
             final int selectedPage = pageIndex;
