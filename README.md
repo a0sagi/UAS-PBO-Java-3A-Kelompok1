@@ -104,9 +104,31 @@ java -cp "out;lib\*" Main --db
 
 Di Visual Studio Code, proyek juga dapat dijalankan melalui konfigurasi **Jalankan Pet Care (GUI)** atau **Jalankan Pet Care (GUI + MySQL)** pada menu Run and Debug.
 
+## Membuat Paket Runnable JAR
+
+Jalankan PowerShell dari folder proyek:
+
+```powershell
+.\scripts\build-release.ps1
+```
+
+Paket siap distribusi dibuat di `build\release\PetCarePetHotel.zip`. Ekstrak ZIP,
+lalu jalankan dari folder `PetCarePetHotel` (folder `lib` harus tetap berada di
+samping JAR):
+
+```cmd
+java -jar PetCarePetHotel.jar
+```
+
+Jalankan dengan database MySQL menggunakan `java -jar PetCarePetHotel.jar --db`.
+Paket juga menyertakan `schema.sql` dan petunjuk di `README.txt`. GitHub Actions
+secara otomatis membangun paket dan melampirkannya pada GitHub Release ketika tag
+dengan awalan `v` didorong, misalnya `v1.0.0`.
+
 ## Status Pengembangan
 
-> **Catatan:** kode sumber saat ini masih dalam tahap perbaikan/refaktor dan belum dapat dikompilasi dengan bersih. Sebelum menjalankan aplikasi, nama tipe, accessor, status, dan kontrak metode antarkelas perlu diselaraskan. Perintah di atas merupakan alur menjalankan program setelah kode berhasil dikompilasi.
+Kode sumber dikompilasi untuk Java 17. Gunakan perintah build di atas untuk
+membuat paket JAR runnable dan dependensi pendukungnya.
 
 Rincian masalah dan rencana perbaikan tersedia pada [dokumentasi program](./dokumentasi-program.md). Panduan persiapan dan troubleshooting Windows tersedia pada [panduan pengguna](./panduan-user.md).
 

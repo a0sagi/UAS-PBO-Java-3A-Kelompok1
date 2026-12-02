@@ -1,0 +1,43 @@
+name: Build and publish release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Build runnable JAR package
+        shell: pwsh
+        run: ./scripts/build-release.ps1
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $asset = "build/release/PetCarePetHotel.zip"
+          gh release view "$tag" --json tagName *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload "$tag" $asset --clobber
+          } else {
+            gh release create "$tag" $asset `
+              --verify-tag `
+              --title "Pet Care & Pet Hotel $tag" `
+              --generate-notes
+          }
