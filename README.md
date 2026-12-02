@@ -5,7 +5,7 @@
 | Nama | NIM |
 |---|---|
 | Emira Dahilvis | 2510631250058 |
-| Nazwa | 2510631250001 |
+| Nazwa Cindy Cantika | 2510631250001 |
 
 **Tema:** Sistem Informasi Pet Care & Pet Hotel
 
